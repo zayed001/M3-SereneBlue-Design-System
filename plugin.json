@@ -1,0 +1,15 @@
+{
+  "name": "user-design-system",
+  "displayName": "Material 3 Serene Blue Design System",
+  "version": "1.0.0",
+  "description": "Global personal design system (Material 3 Baseline + Serene Blue palette + Ubuntu Bold / Work Sans Light / Ubuntu Mono typography) automatically enforced across all Antigravity agents and artifacts.",
+  "logo": "assets/logo.svg",
+  "author": "Zayed",
+  "repository": "https://github.com/zayed001/M3-SereneBlue-Design-System",
+  "homepage": "https://github.com/zayed001/M3-SereneBlue-Design-System",
+  "suggestedPrompts": [
+    "Create an interactive dashboard using my Material 3 Serene Blue design system",
+    "Build a responsive HTML and CSS page following my global DESIGN.md tokens",
+    "Generate a Mermaid architecture diagram styled with my Serene Blue theme"
+  ]
+}

@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Material 3 Serene Blue — Design System Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="material-3-serene-blue.css" />
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY TOP APP BAR WITH DARK / LIGHT MODE TOGGLE BUTTON
+       ======================================================================== -->
+  <header class="top-app-bar">
+    <div class="top-app-bar-inner">
+      <div class="brand-cluster">
+        <div class="brand-mark">M3</div>
+        <div>
+          <div class="m3-title-medium">Material 3 Serene Blue</div>
+          <div class="m3-label-small text-muted mono">DESIGN.md • Global Antigravity Design System</div>
+        </div>
+      </div>
+
+      <nav class="nav-pills" aria-label="Design system sections">
+        <a href="#colors" class="nav-pill">1. Colors</a>
+        <a href="#semantics" class="nav-pill">2. Semantic Accents</a>
+        <a href="#elevation" class="nav-pill">3. Tonal Elevation</a>
+        <a href="#typography" class="nav-pill">4. Typography</a>
+        <a href="#shapes" class="nav-pill">5. Shapes</a>
+        <a href="#components" class="nav-pill">6. Components</a>
+        <a href="#charts" class="nav-pill">7. Charts &amp; Guardrails</a>
+      </nav>
+
+      <!-- Dark / Light Mode Polarity Toggle Button -->
+      <button id="themeToggleBtn" class="theme-toggle-btn" type="button" aria-label="Toggle between Dark and Light mode">
+        <span id="themeIcon" aria-hidden="true">☀️</span>
+        <span id="themeLabel">Switch to Light Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-container">
+
+    <!-- ======================================================================
+         HERO OVERVIEW SECTION
+         ====================================================================== -->
+    <section class="hero-card" aria-labelledby="hero-heading">
+      <div class="hero-left">
+        <div class="section-eyebrow">
+          <span>●</span>
+          <span>Google Material Design 3 Baseline  •  Dark-First Adaptive</span>
+        </div>
+        <h1 id="hero-heading" class="m3-display-medium">
+          Material 3 <span class="text-primary-accent">Serene Blue</span>
+        </h1>
+        <p class="m3-body-large text-muted">
+          Misty blue, tranquil navy, and gentle silver paired with Google Material Design 3 Baseline ergonomics, pure tonal elevation, high-contrast <strong>Ubuntu Bold</strong> titles paired with light, airy <strong>Work Sans (300)</strong> body prose, and curated semantic highlights.
+        </p>
+
+        <!-- Full-Pill M3 Buttons Preview right in the Hero -->
+        <div class="hero-actions">
+          <button class="m3-btn m3-btn-filled" type="button" onclick="document.getElementById('themeToggleBtn').click()">
+            Toggle Dark / Light Mode
+          </button>
+          <a href="#components" class="m3-btn m3-btn-tonal">Explore M3 Components</a>
+          <a href="#colors" class="m3-btn m3-btn-outlined">Inspect Color Tokens</a>
+          <a href="#charts" class="m3-btn m3-btn-text">Guardrails →</a>
+        </div>
+      </div>
+
+      <div class="hero-preview-stack">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <span class="m3-title-small">Serene Blue Signature Ribbon</span>
+          <span id="activePolarityBadge" class="status-pill status-highlight mono">Active: Dark Mode (#000000)</span>
+        </div>
+
+        <div class="hero-color-ribbon">
+          <div class="ribbon-pill" style="background: #E7ECEF; color: #1E2225;" onclick="copyHex('#E7ECEF', 'Platinum')">
+            <span>Platinum</span>
+            <span class="mono">#E7ECEF</span>
+          </div>
+          <div class="ribbon-pill" style="background: #274C77; color: #E7ECEF;" onclick="copyHex('#274C77', 'Dusk Blue')">
+            <span>Dusk Blue</span>
+            <span class="mono">#274C77</span>
+          </div>
+          <div class="ribbon-pill" style="background: #6096BA; color: #000000;" onclick="copyHex('#6096BA', 'Steel Blue')">
+            <span>Steel Blue</span>
+            <span class="mono">#6096BA</span>
+          </div>
+          <div class="ribbon-pill" style="background: #A3CEF1; color: #1E2225;" onclick="copyHex('#A3CEF1', 'Icy Blue')">
+            <span>Icy Blue</span>
+            <span class="mono">#A3CEF1</span>
+          </div>
+          <div class="ribbon-pill" style="background: #8B8C89; color: #000000;" onclick="copyHex('#8B8C89', 'Grey Olive')">
+            <span>Grey Olive</span>
+            <span class="mono">#8B8C89</span>
+          </div>
+        </div>
+
+        <div class="m3-body-small text-muted">
+          Click any color swatch on this page to copy its exact hex token to your clipboard.
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         1. CORE PALETTE: SERENE BLUE & NEUTRAL FOUNDATIONS
+         ====================================================================== -->
+    <section id="colors">
+      <div class="section-header">
+        <div class="section-eyebrow">01 • Core Color Foundations</div>
+        <h2 class="m3-headline-medium">Serene Blue &amp; Neutral Foundations</h2>
+        <p class="m3-body-medium text-muted">
+          Your 5 signature Serene Blue colors combined with Pure Black (<code>#000000</code>), Dark Grey (<code>#1E2225</code>), and Pure White (<code>#FFFFFF</code>).
+        </p>
+      </div>
+
+      <div class="swatch-grid-core">
+        <!-- Platinum -->
+        <article class="swatch-card" onclick="copyHex('#E7ECEF', 'Platinum')">
+          <div class="swatch-preview" style="background-color: #E7ECEF; color: #1E2225;">
+            <div class="swatch-header-row">
+              <span class="m3-title-medium">Platinum</span>
+              <span class="swatch-copy-tag">#E7ECEF</span>
+            </div>
+            <span class="m3-label-small mono">on-surface (Dark) / background (Light)</span>
+          </div>
+          <div class="swatch-body">
+            <div class="m3-body-small"><strong>Dark Mode:</strong> Primary crisp readable text &amp; headlines.</div>
+            <div class="m3-body-small text-muted"><strong>Light Mode:</strong> Softly muted silver-white foundational page canvas.</div>
+          </div>
+        </article>
+
+        <!-- Dusk Blue -->
+        <article class="swatch-card" onclick="copyHex('#274C77', 'Dusk Blue')">
+          <div class="swatch-preview" style="background-color: #274C77; color: #E7ECEF;">
+            <div class="swatch-header-row">
+              <span class="m3-title-medium">Dusk Blue</span>
+              <span class="swatch-copy-tag">#274C77</span>
+            </div>
+            <span class="m3-label-small mono">primary-container (Dark) / primary (Light)</span>
+          </div>
+          <div class="swatch-body">
+            <div class="m3-body-small"><strong>Dark Mode:</strong> Filled tonal button &amp; badge container with Platinum text.</div>
+            <div class="m3-body-small text-muted"><strong>Light Mode:</strong> Primary CTA button fill &amp; high-emphasis brand anchor.</div>
+          </div>
+        </article>
+
+        <!-- Steel Blue -->
+        <article class="swatch-card" onclick="copyHex('#6096BA', 'Steel Blue')">
+          <div class="swatch-preview" style="background-color: #6096BA; color: #000000;">
+            <div class="swatch-header-row">
+              <span class="m3-title-medium">Steel Blue</span>
+              <span class="swatch-copy-tag">#6096BA</span>
+            </div>
+            <span class="m3-label-small mono">secondary (Both Modes)</span>
+          </div>
+          <div class="swatch-body">
+            <div class="m3-body-small"><strong>Both Modes:</strong> Balanced secondary interactive accent &amp; chart series #2.</div>
+            <div class="m3-body-small text-muted">Used for active connectors, Mermaid edges, &amp; secondary buttons.</div>
+          </div>
+        </article>
+
+        <!-- Icy Blue -->
+        <article class="swatch-card" onclick="copyHex('#A3CEF1', 'Icy Blue')">
+          <div class="swatch-preview" style="background-color: #A3CEF1; color: #1E2225;">
+            <div class="swatch-header-row">
+              <span class="m3-title-medium">Icy Blue</span>
+              <span class="swatch-copy-tag">#A3CEF1</span>
+            </div>
+            <span class="m3-label-small mono">primary (Dark) / primary-container (Light)</span>
+          </div>
+          <div class="swatch-body">
+            <div class="m3-body-small"><strong>Dark Mode:</strong> Luminous primary CTA fill (WCAG AAA &gt;10:1 with <code>#1E2225</code> text).</div>
+            <div class="m3-body-small text-muted"><strong>Light Mode:</strong> Filled tonal button &amp; active chip container.</div>
+          </div>
+        </article>
+
+        <!-- Grey Olive -->
+        <article class="swatch-card" onclick="copyHex('#8B8C89', 'Grey Olive')">
+          <div class="swatch-preview" style="background-color: #8B8C89; color: #1E2225;">
+            <div class="swatch-header-row">
+              <span class="m3-title-medium">Grey Olive</span>
+              <span class="swatch-copy-tag">#8B8C89</span>
+            </div>
+            <span class="m3-label-small mono">on-surface-variant / outline</span>
+          </div>
+          <div class="swatch-body">
+            <div class="m3-body-small"><strong>Both Modes:</strong> Secondary metadata, captions, timestamps, &amp; icons.</div>
+            <div class="m3-body-small text-muted">Also serves as the stroke token for Outlined buttons and text inputs.</div>
+          </div>
+        </article>
+
+        <!-- Pure Black -->
+        <article class="swatch-card" onclick="copyHex('#000000', 'Pure Black')">
+          <div class="swatch-preview" style="background-color: #000000; color: #E7ECEF; border-bottom: 1px solid #383D42;">
+            <div class="swatch-header-row">
+              <span class="m3-title-medium">Pure Black</span>
+              <span class="swatch-copy-tag">#000000</span>
+            </div>
+            <span class="m3-label-small mono">background (Dark Mode Level 0)</span>
+          </div>
+          <div class="swatch-body">
+            <div class="m3-body-small"><strong>Dark Mode:</strong> Root page canvas providing deep contrast for tonal cards.</div>
+            <div class="m3-body-small text-muted">Creates natural separation for <code>#1E2225</code> surfaces without 1px borders.</div>
+          </div>
+        </article>
+
+        <!-- Dark Grey -->
+        <article class="swatch-card" onclick="copyHex('#1E2225', 'Dark Grey')">
+          <div class="swatch-preview" style="background-color: #1E2225; color: #E7ECEF; border-bottom: 1px solid #383D42;">
+            <div class="swatch-header-row">
+              <span class="m3-title-medium">Dark Grey</span>
+              <span class="swatch-copy-tag">#1E2225</span>
+            </div>
+            <span class="m3-label-small mono">surface (Dark) / on-surface (Light)</span>
+          </div>
+          <div class="swatch-body">
+            <div class="m3-body-small"><strong>Dark Mode:</strong> Base elevated card surface &amp; text on Icy Blue buttons.</div>
+            <div class="m3-body-small text-muted"><strong>Light Mode:</strong> Primary high-contrast heading and body typography.</div>
+          </div>
+        </article>
+
+        <!-- Pure White -->
+        <article class="swatch-card" onclick="copyHex('#FFFFFF', 'Pure White')">
+          <div class="swatch-preview" style="background-color: #FFFFFF; color: #1E2225; border-bottom: 1px solid #C5CCD1;">
+            <div class="swatch-header-row">
+              <span class="m3-title-medium">Pure White</span>
+              <span class="swatch-copy-tag">#FFFFFF</span>
+            </div>
+            <span class="m3-label-small mono">surface (Light) / on-accent</span>
+          </div>
+          <div class="swatch-body">
+            <div class="m3-body-small"><strong>Light Mode:</strong> Elevated card surface resting on the Platinum (<code>#E7ECEF</code>) canvas.</div>
+            <div class="m3-body-small text-muted"><strong>Both Modes:</strong> Crisp foreground text on Dusk Blue and semantic fills.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. CURATED SEMANTIC & STATUS ACCENTS
+         ====================================================================== -->
+    <section id="semantics">
+      <div class="section-header">
+        <div class="section-eyebrow">02 • Semantic &amp; Status Palette</div>
+        <h2 class="m3-headline-medium">Curated Semantic Accents</h2>
+        <p class="m3-body-medium text-muted">
+          Harmonized Red, Orange, Yellow, Green, and Purple tokens calibrated to match Dusk Blue's saturation across both dark and light surfaces.
+        </p>
+      </div>
+
+      <div class="swatch-grid-semantic">
+        <!-- Red / Error -->
+        <article class="swatch-card" onclick="copyHex('#D9383A', 'Error Red')">
+          <div class="swatch-preview" style="background-color: #D9383A; color: #FFFFFF;">
+            <div class="swatch-header-row">
+              <span class="m3-title-medium">Error / Red</span>
+              <span class="swatch-copy-tag">#D9383A</span>
+            </div>
+            <span class="m3-label-small mono">--semantic-error</span>
+          </div>
+          <div class="swatch-body">
+            <div class="status-pill status-error">
+              <span class="status-dot" style="background: #D9383A;"></span>
+              <span>Critical Alert Pill</span>
+            </div>
+            <div class="m3-body-small text-muted">Destructive actions, validation errors, critical alerts, &amp; anomaly spikes.</div>
+          </div>
+        </article>
+
+        <!-- Orange / Warning -->
+        <article class="swatch-card" onclick="copyHex('#E67E22', 'Warning Orange')">
+          <div class="swatch-preview" style="background-color: #E67E22; color: #FFFFFF;">
+            <div class="swatch-header-row">
+              <span class="m3-title-medium">Warning / Orange</span>
+              <span class="swatch-copy-tag">#E67E22</span>
+            </div>
+            <span class="m3-label-small mono">--semantic-warning</span>
+          </div>
+          <div class="swatch-body">
+            <div class="status-pill status-warning">
+              <span class="status-dot" style="background: #E67E22;"></span>
+              <span>Degraded Service</span>
+            </div>
+            <div class="m3-body-small text-muted">Important warnings, rate-limit thresholds, &amp; chart series #6.</div>
+          </div>
+        </article>
+
+        <!-- Yellow / Caution -->
+        <article class="swatch-card" onclick="copyHex('#F5B041', 'Caution Yellow')">
+          <div class="swatch-preview" style="background-color: #F5B041; color: #1E2225;">
+            <div class="swatch-header-row">
+              <span class="m3-title-medium">Caution / Yellow</span>
+              <span class="swatch-copy-tag">#F5B041</span>
+            </div>
+            <span class="m3-label-small mono">--semantic-caution</span>
+          </div>
+          <div class="swatch-body">
+            <div class="status-pill status-caution">
+              <span class="status-dot" style="background: #F5B041;"></span>
+              <span>Pending Review</span>
+            </div>
+            <div class="m3-body-small text-muted">Non-blocking notices, pending states, stars, &amp; chart series #5.</div>
+          </div>
+        </article>
+
+        <!-- Green / Success -->
+        <article class="swatch-card" onclick="copyHex('#2E8B57', 'Success Green')">
+          <div class="swatch-preview" style="background-color: #2E8B57; color: #FFFFFF;">
+            <div class="swatch-header-row">
+              <span class="m3-title-medium">Success / Green</span>
+              <span class="swatch-copy-tag">#2E8B57</span>
+            </div>
+            <span class="m3-label-small mono">--semantic-success</span>
+          </div>
+          <div class="swatch-body">
+            <div class="status-pill status-success">
+              <span class="status-dot" style="background: #2E8B57;"></span>
+              <span>Build Passing</span>
+            </div>
+            <div class="m3-body-small text-muted">Completed workflows, healthy checks, positive deltas, &amp; chart series #4.</div>
+          </div>
+        </article>
+
+        <!-- Purple / Highlight -->
+        <article class="swatch-card" onclick="copyHex('#7D5BA6', 'Highlight Purple')">
+          <div class="swatch-preview" style="background-color: #7D5BA6; color: #FFFFFF;">
+            <div class="swatch-header-row">
+              <span class="m3-title-medium">Highlight / Purple</span>
+              <span class="swatch-copy-tag">#7D5BA6</span>
+            </div>
+            <span class="m3-label-small mono">--semantic-highlight</span>
+          </div>
+          <div class="swatch-body">
+            <div class="status-pill status-highlight">
+              <span class="status-dot" style="background: #7D5BA6;"></span>
+              <span>AI Synthesis</span>
+            </div>
+            <div class="m3-body-small text-muted">M3 Tertiary role, AI/agent insights, special tags, &amp; chart series #3.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. PURE MATERIAL 3 TONAL ELEVATION LADDER
+         ====================================================================== -->
+    <section id="elevation">
+      <div class="section-header">
+        <div class="section-eyebrow">03 • Elevation &amp; Depth</div>
+        <h2 class="m3-headline-medium">Pure Material 3 Tonal Surface Ladder</h2>
+        <p class="m3-body-medium text-muted">
+          Instead of placing <code>1px solid</code> borders around cards, Material 3 separates layers using progressive tonal surface shifts paired with soft ambient shadows. Toggle Light/Dark mode in the top bar to see how these 5 containers adapt live.
+        </p>
+      </div>
+
+      <div class="elevation-grid">
+        <div class="elevation-step elev-lowest">
+          <div>
+            <div class="m3-label-medium text-primary-accent mono">Container Lowest</div>
+            <div class="m3-title-medium" style="margin-top: 4px;">Recessed Well</div>
+          </div>
+          <div class="m3-body-small text-muted">
+            <div>Dark: <code class="mono">#0D0F11</code></div>
+            <div>Light: <code class="mono">#FFFFFF</code></div>
+            <div style="margin-top: 6px;">Code blocks &amp; sunken wells</div>
+          </div>
+        </div>
+
+        <div class="elevation-step elev-low">
+          <div>
+            <div class="m3-label-medium text-primary-accent mono">Level 1 • Surface Low</div>
+            <div class="m3-title-medium" style="margin-top: 4px;">Standard Elevated Card</div>
+          </div>
+          <div class="m3-body-small text-muted">
+            <div>Dark: <code class="mono">#1E2225</code></div>
+            <div>Light: <code class="mono">#F4F7F9</code> / <code class="mono">#FFFFFF</code></div>
+            <div style="margin-top: 6px;">Default card surface (0px border)</div>
+          </div>
+        </div>
+
+        <div class="elevation-step elev-mid">
+          <div>
+            <div class="m3-label-medium text-primary-accent mono">Level 2 • Container</div>
+            <div class="m3-title-medium" style="margin-top: 4px;">Filled Card &amp; Inputs</div>
+          </div>
+          <div class="m3-body-small text-muted">
+            <div>Dark: <code class="mono">#23292E</code></div>
+            <div>Light: <code class="mono">#DCE3E8</code></div>
+            <div style="margin-top: 6px;">Navigation bars &amp; filled inputs</div>
+          </div>
+        </div>
+
+        <div class="elevation-step elev-high">
+          <div>
+            <div class="m3-label-medium text-primary-accent mono">Level 3 • Container High</div>
+            <div class="m3-title-medium" style="margin-top: 4px;">Dialogs &amp; Modals</div>
+          </div>
+          <div class="m3-body-small text-muted">
+            <div>Dark: <code class="mono">#293138</code></div>
+            <div>Light: <code class="mono">#CFD9E0</code></div>
+            <div style="margin-top: 6px;">28px modal dialogs &amp; drawers</div>
+          </div>
+        </div>
+
+        <div class="elevation-step elev-highest">
+          <div>
+            <div class="m3-label-medium text-primary-accent mono">Level 4/5 • Highest</div>
+            <div class="m3-title-medium" style="margin-top: 4px;">Popovers &amp; Tooltips</div>
+          </div>
+          <div class="m3-body-small text-muted">
+            <div>Dark: <code class="mono">#313B44</code></div>
+            <div>Light: <code class="mono">#C2CED7</code></div>
+            <div style="margin-top: 6px;">Floating toasts &amp; active menus</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. HIGH-CONTRAST TYPOGRAPHY HIERARCHY (UBUNTU BOLD + WORK SANS LIGHT)
+         ====================================================================== -->
+    <section id="typography">
+      <div class="section-header">
+        <div class="section-eyebrow">04 • High-Contrast Typography System</div>
+        <h2 class="m3-headline-medium">Ubuntu Bold Titles + Work Sans Light Body + Ubuntu Mono</h2>
+        <p class="m3-body-medium text-muted">
+          Pronounced typographic hierarchy: main titles and headers use bold, larger <strong>Ubuntu (700)</strong> for unmistakable visual anchoring, while main body prose uses thinner, crisp <strong>Work Sans Light (300)</strong> (with Ubuntu &amp; system fallbacks) for effortless long-form reading.
+        </p>
+      </div>
+
+      <div class="type-scale-list">
+        <div class="type-row">
+          <div class="m3-label-large text-primary-accent">Display Medium (Hero)</div>
+          <div class="m3-body-small text-muted mono">Ubuntu Bold (700) • 58px / 66px</div>
+          <div class="m3-display-medium">Serene Blue Display</div>
+        </div>
+
+        <div class="type-row">
+          <div class="m3-label-large text-primary-accent">Headline Medium (Section)</div>
+          <div class="m3-body-small text-muted mono">Ubuntu Bold (700) • 38px / 46px</div>
+          <div class="m3-headline-medium">Main Section &amp; Dashboard Title</div>
+        </div>
+
+        <div class="type-row">
+          <div class="m3-label-large text-primary-accent">Title Large (Card Title)</div>
+          <div class="m3-body-small text-muted mono">Ubuntu Bold (700) • 26px / 34px</div>
+          <div class="m3-title-large">Elevated Card &amp; Dialog Title</div>
+        </div>
+
+        <div class="type-row">
+          <div class="m3-label-large text-primary-accent">Title Medium (Sub-Header)</div>
+          <div class="m3-body-small text-muted mono">Ubuntu Bold (700) • 21px / 28px</div>
+          <div class="m3-title-medium">Sub-panel Header &amp; Swatch Title</div>
+        </div>
+
+        <div class="type-row">
+          <div class="m3-label-large text-primary-accent">Body Large (Lead Prose)</div>
+          <div class="m3-body-small text-muted mono">Work Sans Light (300) • 20px / 30px</div>
+          <div class="m3-body-large">
+            Thinner, airy lead paragraph typography in Work Sans Light (weight 300) that creates striking visual contrast against the bold 700-weight Ubuntu headings.
+          </div>
+        </div>
+
+        <div class="type-row">
+          <div class="m3-label-large text-primary-accent">Body Medium (Main Text)</div>
+          <div class="m3-body-small text-muted mono">Work Sans Light (300) • 17px / 27px</div>
+          <div class="m3-body-medium">
+            Default interface body copy rendered at 17px/27px in Work Sans Light (weight 300, falling back to Ubuntu Light and system fonts) for clean, uncrowded reading across Platinum and Dark Grey surfaces.
+          </div>
+        </div>
+
+        <div class="type-row">
+          <div class="m3-label-large text-primary-accent">Label Large (UI Controls)</div>
+          <div class="m3-body-small text-muted mono">Ubuntu Medium (500) • 16px / 22px</div>
+          <div class="m3-label-large">FULL-PILL BUTTONS   •   NAVIGATION TABS   •   ACTION CHIPS</div>
+        </div>
+
+        <div class="type-row">
+          <div class="m3-label-large text-secondary-accent">Ubuntu Mono (Tabular)</div>
+          <div class="m3-body-small text-muted mono">Ubuntu Mono (400) • 17px / 27px</div>
+          <div class="mono m3-body-medium text-primary-accent">
+            latency_p99: 14.2ms  |  throughput: 48,920 req/s  |  uptime: 99.998%
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. M3 7-STEP SHAPE SCALE
+         ====================================================================== -->
+    <section id="shapes">
+      <div class="section-header">
+        <div class="section-eyebrow">05 • Geometry &amp; Corner Radii</div>
+        <h2 class="m3-headline-medium">Material 3 Baseline 7-Step Shape Scale</h2>
+        <p class="m3-body-medium text-muted">
+          Consistent geometry across all widgets: full-pill (<code>9999px</code>) buttons and badges, <code>12px</code> cards, <code>4px</code> inputs, and <code>28px</code> modals.
+        </p>
+      </div>
+
+      <div class="shape-grid">
+        <div class="shape-box" style="border-radius: var(--radius-none);">
+          <div class="shape-preview-chip" style="border-radius: var(--radius-none);">none: 0px</div>
+          <div class="m3-body-small text-muted" style="margin-top: 12px;">Full-bleed app bars &amp; data table rows.</div>
+        </div>
+
+        <div class="shape-box" style="border-radius: var(--radius-xs);">
+          <div class="shape-preview-chip" style="border-radius: var(--radius-xs);">xs: 4px</div>
+          <div class="m3-body-small text-muted" style="margin-top: 12px;">Text inputs, checkboxes, &amp; tooltips.</div>
+        </div>
+
+        <div class="shape-box" style="border-radius: var(--radius-sm);">
+          <div class="shape-preview-chip" style="border-radius: var(--radius-sm);">sm: 8px</div>
+          <div class="m3-body-small text-muted" style="margin-top: 12px;">Filter chips, status tags, &amp; code blocks.</div>
+        </div>
+
+        <div class="shape-box" style="border-radius: var(--radius-md);">
+          <div class="shape-preview-chip" style="border-radius: var(--radius-md);">md: 12px</div>
+          <div class="m3-body-small text-muted" style="margin-top: 12px;">Standard Elevated, Filled, &amp; Outlined Cards.</div>
+        </div>
+
+        <div class="shape-box" style="border-radius: var(--radius-lg);">
+          <div class="shape-preview-chip" style="border-radius: var(--radius-lg);">lg: 16px</div>
+          <div class="m3-body-small text-muted" style="margin-top: 12px;">FABs, drawers, &amp; large media containers.</div>
+        </div>
+
+        <div class="shape-box" style="border-radius: var(--radius-xl);">
+          <div class="shape-preview-chip" style="border-radius: var(--radius-xl);">xl: 28px</div>
+          <div class="m3-body-small text-muted" style="margin-top: 12px;">Modal dialogs, bottom sheets, &amp; hero cards.</div>
+        </div>
+
+        <div class="shape-box" style="border-radius: var(--radius-md);">
+          <div class="shape-preview-chip" style="border-radius: var(--radius-full);">full: 9999px</div>
+          <div class="m3-body-small text-muted" style="margin-top: 12px;">All M3 Buttons, status pills, &amp; search bars.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. LIVE INTERACTIVE COMPONENT GALLERY
+         ====================================================================== -->
+    <section id="components">
+      <div class="section-header">
+        <div class="section-eyebrow">06 • Component Library</div>
+        <h2 class="m3-headline-medium">Interactive M3 Components (Properly Rendered Pills, Inputs &amp; Cards)</h2>
+        <p class="m3-body-medium text-muted">
+          Interact with the live buttons, filter chips, text inputs, card variants, and 28px dialog below—and toggle Dark/Light mode to inspect their adaptive contrast.
+        </p>
+      </div>
+
+      <div class="components-grid">
+
+        <!-- Panel A: Full-Pill Buttons & Filter Chips -->
+        <div class="m3-card-elevated" style="display: flex; flex-direction: column; gap: 20px;">
+          <div>
+            <div class="m3-title-large">1. Full-Pill Buttons (9999px)</div>
+            <p class="m3-body-small text-muted" style="margin-top: 4px;">
+              Height <code>40px</code>, horizontal padding <code>24px</code>, <code>Label Large</code> (14px Medium).
+            </p>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <button class="m3-btn m3-btn-filled" type="button">Filled Primary</button>
+            <button class="m3-btn m3-btn-tonal" type="button">Filled Tonal</button>
+            <button class="m3-btn m3-btn-secondary" type="button">Secondary Steel</button>
+            <button class="m3-btn m3-btn-outlined" type="button">Outlined Pill</button>
+            <button class="m3-btn m3-btn-text" type="button">Text Action</button>
+            <button class="m3-btn m3-btn-error" type="button">Destructive</button>
+          </div>
+
+          <div style="padding-top: 8px;">
+            <div class="m3-title-medium">2. Filter &amp; Selection Chips (8px Radius)</div>
+            <p class="m3-body-small text-muted" style="margin-top: 4px;">Click any chip below to toggle its active tonal state:</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+              <button class="m3-chip active" type="button" onclick="this.classList.toggle('active')">✓ Dark-First Default</button>
+              <button class="m3-chip active" type="button" onclick="this.classList.toggle('active')">✓ M3 Tonal Elevation</button>
+              <button class="m3-chip" type="button" onclick="this.classList.toggle('active')">Mermaid Auto-Theme</button>
+              <button class="m3-chip" type="button" onclick="this.classList.toggle('active')">WCAG AAA Contrast</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel B: M3 Filled & Outlined Text Inputs -->
+        <div class="m3-card-elevated" style="display: flex; flex-direction: column; gap: 20px;">
+          <div>
+            <div class="m3-title-large">3. Material 3 Text Inputs (4px Radius)</div>
+            <p class="m3-body-small text-muted" style="margin-top: 4px;">
+              Click inside the inputs to see the <code>2px</code> active focus indicator in Icy Blue (Dark) / Dusk Blue (Light).
+            </p>
+          </div>
+
+          <div class="m3-input-group">
+            <label class="m3-label-medium text-muted" for="input-filled">M3 Filled Text Input (4px top corners + bottom active bar)</label>
+            <input id="input-filled" class="m3-input-filled" type="text" value="Material 3 Serene Blue — Global Agent Skill" />
+          </div>
+
+          <div class="m3-input-group">
+            <label class="m3-label-medium text-muted" for="input-outlined">M3 Outlined Text Input (4px all corners + Grey Olive border)</label>
+            <input id="input-outlined" class="m3-input-outlined mono" type="text" value="~/.gemini/config/plugins/user-design-system" />
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 4px;">
+            <span class="status-pill status-success">● Token Schema Validated</span>
+            <span class="m3-label-small text-muted mono">4px Spatial Grid</span>
+          </div>
+        </div>
+
+        <!-- Panel C: Card Variants Comparison (Elevated vs Filled vs Outlined) -->
+        <div class="m3-card-elevated" style="display: flex; flex-direction: column; gap: 16px;">
+          <div>
+            <div class="m3-title-large">4. M3 Card Variants (12px Medium Radius)</div>
+            <p class="m3-body-small text-muted" style="margin-top: 4px;">
+              Standard Elevated and Filled cards never use 1px borders; borders are reserved strictly for explicit Outlined cards.
+            </p>
+          </div>
+
+          <div class="m3-card-filled" style="padding: 16px;">
+            <div class="m3-title-medium text-primary-accent">Filled Tonal Card (0px Border)</div>
+            <p class="m3-body-small text-muted" style="margin-top: 4px;">
+              Uses <code>surface-container</code> (<code>#23292E</code> Dark / <code>#DCE3E8</code> Light) to separate from the parent card purely via color shift.
+            </p>
+          </div>
+
+          <div class="m3-card-outlined" style="padding: 16px;">
+            <div class="m3-title-medium text-secondary-accent">Explicit Outlined Card Variant (1px Border)</div>
+            <p class="m3-body-small text-muted" style="margin-top: 4px;">
+              Uses <code>1px solid var(--md-sys-color-outline-variant)</code> only when grouping items on the same tonal plane.
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel D: M3 Extra-Large Dialog Surface (28px Radius) -->
+        <div class="m3-dialog-preview">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <span class="section-eyebrow">Level 3 • 28px Extra-Large Radius</span>
+            <span class="m3-label-small text-muted mono">surface-container-high</span>
+          </div>
+          <div class="m3-headline-small">Apply Serene Blue Design System?</div>
+          <p class="m3-body-medium text-muted">
+            All Antigravity agents and subagents will automatically apply Material 3 Serene Blue tokens, typography, and pure tonal elevation to every generated artifact.
+          </p>
+          <div style="display: flex; justify-content: flex-end; gap: 12px; padding-top: 8px;">
+            <button class="m3-btn m3-btn-text" type="button">Cancel</button>
+            <button class="m3-btn m3-btn-filled" type="button">Confirm Global Rule</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. DATA VISUALIZATION SERIES & MANDATORY AGENT GUARDRAILS
+         ====================================================================== -->
+    <section id="charts">
+      <div class="section-header">
+        <div class="section-eyebrow">07 • Data Visualization &amp; Guardrails</div>
+        <h2 class="m3-headline-medium">Ordered 6-Color Chart Series &amp; Agent Do's / Don'ts</h2>
+        <p class="m3-body-medium text-muted">
+          Standardized color sequence for all charts (Canvas, SVG, D3, Chart.js) and mandatory behavioral guardrails for AI agents.
+        </p>
+      </div>
+
+      <div class="guardrails-grid">
+        <!-- 6-Series Chart Specimen -->
+        <div class="m3-card-elevated" style="display: flex; flex-direction: column; gap: 20px;">
+          <div>
+            <div class="m3-title-large">Ordered 6-Color Data Visualization Series</div>
+            <p class="m3-body-small text-muted" style="margin-top: 4px;">
+              Error Red (<code>#D9383A</code>) is reserved exclusively for anomalies or threshold breaches.
+            </p>
+          </div>
+
+          <div class="chart-bars-container">
+            <div class="chart-bar-row">
+              <span class="m3-label-medium mono">1. Icy #A3CEF1</span>
+              <div class="chart-track"><div class="chart-fill" style="width: 92%; background: #A3CEF1;"></div></div>
+              <span class="m3-label-medium mono" style="text-align: right;">92.4%</span>
+            </div>
+
+            <div class="chart-bar-row">
+              <span class="m3-label-medium mono">2. Steel #6096BA</span>
+              <div class="chart-track"><div class="chart-fill" style="width: 78%; background: #6096BA;"></div></div>
+              <span class="m3-label-medium mono" style="text-align: right;">78.0%</span>
+            </div>
+
+            <div class="chart-bar-row">
+              <span class="m3-label-medium mono">3. Purple #7D5BA6</span>
+              <div class="chart-track"><div class="chart-fill" style="width: 66%; background: #7D5BA6;"></div></div>
+              <span class="m3-label-medium mono" style="text-align: right;">66.2%</span>
+            </div>
+
+            <div class="chart-bar-row">
+              <span class="m3-label-medium mono">4. Green #2E8B57</span>
+              <div class="chart-track"><div class="chart-fill" style="width: 58%; background: #2E8B57;"></div></div>
+              <span class="m3-label-medium mono" style="text-align: right;">58.5%</span>
+            </div>
+
+            <div class="chart-bar-row">
+              <span class="m3-label-medium mono">5. Yellow #F5B041</span>
+              <div class="chart-track"><div class="chart-fill" style="width: 44%; background: #F5B041;"></div></div>
+              <span class="m3-label-medium mono" style="text-align: right;">44.1%</span>
+            </div>
+
+            <div class="chart-bar-row">
+              <span class="m3-label-medium mono">6. Orange #E67E22</span>
+              <div class="chart-track"><div class="chart-fill" style="width: 31%; background: #E67E22;"></div></div>
+              <span class="m3-label-medium mono" style="text-align: right;">31.0%</span>
+            </div>
+
+            <div class="chart-bar-row">
+              <span class="m3-label-medium mono" style="color: #D9383A;">! Anomaly #D9383A</span>
+              <div class="chart-track"><div class="chart-fill" style="width: 14%; background: #D9383A;"></div></div>
+              <span class="m3-label-medium mono" style="text-align: right; color: #D9383A;">14.2%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mandatory Agent Do's & Don'ts -->
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div class="m3-card-elevated" style="border-left: 4px solid var(--semantic-success);">
+            <div class="status-pill status-success" style="margin-bottom: 12px;">✓ DO — Mandatory Agent Rules</div>
+            <ul class="guardrail-list m3-body-medium">
+              <li>Default to <strong>Dark Mode</strong> (<code>#000000</code> canvas + <code>#1E2225</code> tonal cards) while supporting Light Mode (<code>#E7ECEF</code> canvas + <code>#FFFFFF</code> cards).</li>
+              <li>Use <strong>Pure M3 Tonal Elevation</strong> (<code>#1E2225</code> → <code>#313B44</code>) and soft ambient shadows without <code>1px</code> borders on cards.</li>
+              <li>Use full-pill (<code>9999px</code>) buttons with <code>#A3CEF1</code> fill in Dark Mode and <code>#274C77</code> fill in Light Mode.</li>
+              <li>Apply Serene Blue + semantic tokens across all HTML, apps, charts, and Mermaid diagrams.</li>
+            </ul>
+          </div>
+
+          <div class="m3-card-elevated" style="border-left: 4px solid var(--semantic-error);">
+            <div class="status-pill status-error" style="margin-bottom: 12px;">✕ DON'T — Prohibited Anti-Patterns</div>
+            <ul class="guardrail-list m3-body-medium">
+              <li>Never use generic Tailwind grays (<code>slate-*</code>, <code>zinc-*</code>) or default <code>indigo-500</code> / <code>blue-600</code> accents.</li>
+              <li>Never wrap standard Elevated or Filled cards in <code>1px solid</code> structural borders.</li>
+              <li>Never use Dusk Blue (<code>#274C77</code>) as raw text on dark surfaces (low contrast); use Icy Blue (<code>#A3CEF1</code>) or Steel Blue (<code>#6096BA</code>) instead.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Clipboard Notification Pill -->
+  <div id="copyToast" class="copy-toast" role="status" aria-live="polite">
+    <span class="status-dot" style="background: var(--md-sys-color-primary);"></span>
+    <span id="copyToastText">Copied hex token</span>
+  </div>
+
+  <script>
+    // Dark / Light Mode Polarity Toggle
+    const htmlEl = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+    const polarityBadge = document.getElementById('activePolarityBadge');
+
+    toggleBtn.addEventListener('click', () => {
+      const currentTheme = htmlEl.getAttribute('data-theme') || 'dark';
+      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      htmlEl.setAttribute('data-theme', nextTheme);
+
+      if (nextTheme === 'light') {
+        themeIcon.textContent = '🌙';
+        themeLabel.textContent = 'Switch to Dark Mode';
+        polarityBadge.textContent = 'Active: Light Mode (#E7ECEF)';
+      } else {
+        themeIcon.textContent = '☀️';
+        themeLabel.textContent = 'Switch to Light Mode';
+        polarityBadge.textContent = 'Active: Dark Mode (#000000)';
+      }
+    });
+
+    // Click-to-copy Hex Swatch Utility
+    let toastTimeout;
+    function copyHex(hex, name) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(hex).catch(() => {});
+      }
+      const toast = document.getElementById('copyToast');
+      const toastText = document.getElementById('copyToastText');
+      toastText.textContent = `Copied ${name} (${hex})`;
+      toast.classList.add('visible');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('visible');
+      }, 2200);
+    }
+  </script>
+</body>
+</html>
